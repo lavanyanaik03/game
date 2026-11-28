@@ -1,5 +1,5 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Roboto+Mono:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Roboto+Mono:wght@400;500;700&display=swap');
 
 * {
   margin: 0;
@@ -7,10 +7,12 @@
   box-sizing: border-box;
 }
 
-body {
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
   background: #000;
   color: white;
-  overflow: hidden;
   font-family: 'Roboto Mono', monospace;
 }
 
@@ -18,90 +20,122 @@ body {
   position: relative;
   width: 100vw;
   height: 100vh;
+  overflow: hidden;
+  background: #030405;
 }
 
-canvas {
-  display: block;
+#game canvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+  display: block;
+  z-index: 1;
 }
+
+/* GAME HUD */
 
 #hud {
   position: absolute;
-  inset: 25px auto auto 25px;
+  top: 25px;
+  left: 25px;
   z-index: 2;
   pointer-events: none;
-  text-shadow: 0 2px 8px black;
+  text-shadow: 0 2px 8px #000;
 }
 
 .game-title {
   font-family: 'Creepster', cursive;
-  font-size: 27px;
-  letter-spacing: 3px;
-  color: #d8d8d8;
+  font-size: 28px;
+  letter-spacing: 4px;
   margin-bottom: 18px;
+  color: #ddd;
 }
 
 #objective, #status {
   font-size: 12px;
   margin-bottom: 10px;
-  color: #c6c6c6;
+  color: #c9c9c9;
 }
 
 #message {
-  margin-top: 20px;
-  color: #ff5555;
-  font-size: 13px;
+  margin-top: 18px;
+  color: #e65b5b;
+  font-size: 12px;
+  max-width: 320px;
 }
+
+/* CROSSHAIR */
+
+#crosshair {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgba(255,255,255,.8);
+  font-size: 20px;
+  pointer-events: none;
+}
+
+/* CONTROLS */
 
 #instructions {
   position: absolute;
   bottom: 25px;
   left: 25px;
   z-index: 2;
+  color: #aaa;
   font-size: 11px;
   line-height: 2;
-  color: #aaa;
   pointer-events: none;
   text-shadow: 0 2px 5px black;
 }
 
-#crosshair {
-  position: absolute;
-  z-index: 3;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 20px;
-  color: rgba(255,255,255,0.7);
-  pointer-events: none;
+#instructions span {
+  color: #fff;
+  font-weight: bold;
 }
 
-#overlay, #ending {
+/* MAIN MENU */
+
+#overlay {
   position: absolute;
   inset: 0;
   z-index: 5;
-  background:
-    radial-gradient(ellipse, rgba(25,25,25,.65), #000 85%);
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(30,20,20,.55),
+      rgba(0,0,0,.98) 85%
+    );
+}
+
+.menu-content {
+  padding: 25px;
+  max-width: 850px;
+}
+
+.subtitle {
+  color: #a45b5b;
+  letter-spacing: 6px;
+  font-size: 11px;
+  margin-bottom: 20px;
 }
 
 .menu-content h1, #ending h1 {
   font-family: 'Creepster', cursive;
-  font-size: clamp(55px, 9vw, 105px);
+  font-size: clamp(50px, 9vw, 105px);
   letter-spacing: 7px;
-  color: #e1e1e1;
-  text-shadow: 0 0 25px #8b0000;
-}
-
-.subtitle {
-  color: #a33;
-  letter-spacing: 6px;
-  font-size: 11px;
-  margin-bottom: 15px;
+  color: #eee;
+  text-shadow:
+    0 0 10px #8c0000,
+    0 0 35px rgba(120,0,0,.5);
 }
 
 .description {
@@ -111,11 +145,13 @@ canvas {
   margin: 25px 0;
 }
 
+/* BUTTONS */
+
 button {
-  border: 1px solid #a22;
-  background: rgba(70,0,0,.4);
-  color: white;
   padding: 17px 35px;
+  border: 1px solid #a33;
+  background: rgba(80,0,0,.45);
+  color: white;
   font-family: inherit;
   font-size: 12px;
   letter-spacing: 3px;
@@ -124,8 +160,14 @@ button {
 }
 
 button:hover {
-  background: #a00;
-  box-shadow: 0 0 25px #900;
+  background: #850000;
+  box-shadow: 0 0 30px rgba(200,0,0,.5);
+  transform: scale(1.04);
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: wait;
 }
 
 .small {
@@ -135,16 +177,58 @@ button:hover {
   letter-spacing: 3px;
 }
 
-.hidden {
-  display: none !important;
+#loadingStatus {
+  color: #777;
+  font-size: 10px;
+  margin-top: 15px;
 }
 
+/* ENDING */
+
 #ending {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  background: rgba(0,0,0,.96);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-direction: column;
+  text-align: center;
   gap: 25px;
+  padding: 20px;
 }
 
 #ending p {
   color: #aaa;
+  font-size: 13px;
+  line-height: 2;
 }
 
+/* ERROR SCREEN */
+
+#errorScreen {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: #080808;
+  color: #ff7777;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  gap: 20px;
+}
+
+#errorText {
+  font-size: 12px;
+  color: #ccc;
+  max-width: 500px;
+  line-height: 2;
+}
+
+.hidden {
+  display: none !important;
+}
