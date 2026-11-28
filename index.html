@@ -1,1 +1,61 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE LAST NIGHT | Horror Survival</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <div id="game">
+    <div id="crosshair">+</div>
+
+    <div id="hud">
+      <div class="game-title">THE LAST NIGHT</div>
+      <div id="objective">OBJECTIVE: Find the hospital key</div>
+      <div id="status">KEY: NOT FOUND</div>
+      <div id="message"></div>
+    </div>
+
+    <div id="instructions">
+      WASD : MOVE<br>
+      MOUSE : LOOK AROUND<br>
+      F : FLASHLIGHT<br>
+      E : INTERACT<br>
+      ESC : PAUSE
+    </div>
+
+    <div id="overlay">
+      <div class="menu-content">
+        <p class="subtitle">AN EXPERIMENT IN FEAR</p>
+        <h1>THE LAST NIGHT</h1>
+        <p class="description">
+          The hospital was abandoned 17 years ago.<br>
+          Tonight, someone has returned.
+        </p>
+        <button id="startButton">ENTER THE HOSPITAL</button>
+        <p class="small">HEADPHONES RECOMMENDED</p>
+      </div>
+    </div>
+
+    <div id="ending" class="hidden">
+      <h1 id="endingTitle">YOU SURVIVED</h1>
+      <p id="endingText"></p>
+      <button id="restartButton">PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
+
